@@ -1,83 +1,57 @@
 <!doctype html>
 <!--
-  The README hero: the Nace header, the cookbook's title, and Drex, the T-rex, in a chef's hat.
-  render_hero.py renders it to assets/hero-{dark,light}.png. Open it in a browser to see it (?theme=light for the
-  light one). Drex's sprite is the one in nace-ai/drexchute's hero; keep them the same.
+  The README hero, in nace.ai's look: its colours, Newsreader headings, Inter text and Geist Mono labels.
+  render_hero.py renders it to assets/hero-{dark,light}.png. Open it in a browser to see it (?theme=dark for the
+  dark one). The fonts load from Google Fonts, so rendering needs the network.
 -->
 <html>
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist+Mono:wght@400;500&display=block">
 <style>
   :root {
-    --bg: #12120f; --grid: rgba(255, 255, 255, 0.035); --text: #eeede6; --muted: #a09f97; --line: #2d2d28;
-    --chip: #1c1c18; --accent: #2fe0b0; --hat: #eeede6; --hat-line: #a09f97; --logo: url(../nace-logo-white.svg);
+    --bg: oklch(1 0 0); --fg: oklch(0.153 0.006 107.1); --muted: oklch(0.58 0.031 107.3);
+    --border: oklch(0.93 0.007 106.5); --card: oklch(0.988 0.003 106.5); --logo: url(../nace-logo-black.svg);
   }
-  .light {
-    --bg: #faf9f5; --grid: rgba(0, 0, 0, 0.045); --text: #151512; --muted: #5a5952; --line: #e0ded5;
-    --chip: #f3f2ec; --accent: #0c9c78; --hat: #ffffff; --hat-line: #5a5952; --logo: url(../nace-logo-black.svg);
+  .dark {
+    --bg: oklch(0.153 0.006 107.1); --fg: oklch(0.988 0.003 106.5); --muted: oklch(0.737 0.021 106.9);
+    --border: oklch(0.286 0.016 107.4); --card: oklch(0.19 0.009 107.2); --logo: url(../nace-logo-white.svg);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1200px; height: 560px; overflow: hidden; }
-  body {
-    background: var(--bg); color: var(--text); position: relative;
-    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 60px 60px; background-position: -1px -1px;
-    font-family: -apple-system, "Helvetica Neue", sans-serif;
-  }
-  .abs { position: absolute; }
-  .mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
-  .brand { left: 56px; top: 48px; display: flex; align-items: center; gap: 12px; font-size: 15px; letter-spacing: 0.18em; color: var(--muted); }
-  .cube { width: 32px; height: 34px; background: var(--logo) center / contain no-repeat; }
-  h1 { left: 52px; top: 118px; font-family: ui-serif, "New York", Georgia, serif; font-weight: 400; font-size: 88px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
-  .tag { left: 56px; top: 232px; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
-  .sub { left: 56px; top: 280px; width: 640px; font-size: 18px; line-height: 1.55; color: var(--muted); }
-  .chips { left: 56px; top: 400px; display: flex; gap: 10px; }
-  .chip { font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); background: var(--chip); border-radius: 4px; }
-  .chip b { color: var(--accent); font-weight: 600; }
-  .foot { left: 56px; top: 494px; font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
-  .dino { left: 850px; top: 128px; }
-  .dino .b { fill: var(--accent); } .dino .e { fill: var(--bg); }
-  .dino .h { fill: var(--hat); } .dino .o { fill: var(--hat-line); }
-  .ground { left: 800px; top: 400px; width: 344px; height: 1px; background: var(--muted); opacity: 0.5; }
-  .who { left: 850px; top: 416px; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+  html, body { width: 1200px; height: 600px; overflow: hidden; }
+  body { background: var(--bg); color: var(--fg); font-family: "Inter", sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lockup { display: flex; align-items: center; gap: 28px; }
+  .mark { width: 108px; height: 113px; background: var(--logo) center / contain no-repeat; }
+  .word { font-weight: 600; font-size: 100px; letter-spacing: -0.035em; line-height: 1; }
+  .rule { width: 1px; height: 84px; background: var(--border); margin: 0 6px; }
+  .book { font-family: "Newsreader", serif; font-weight: 400; font-size: 90px; letter-spacing: -0.02em; line-height: 1; color: var(--muted); }
+  h1 { margin-top: 40px; font-family: "Newsreader", serif; font-weight: 400; font-size: 46px; letter-spacing: -0.01em; }
+  .sub { margin-top: 12px; font-size: 19px; color: var(--muted); }
+  .cells { margin-top: 44px; width: 1088px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); background: var(--card); }
+  .cell { padding: 22px 24px 24px; }
+  .cell + .cell { border-left: 1px solid var(--border); }
+  .k { font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--muted); }
+  .n { margin-top: 10px; font-family: "Newsreader", serif; font-size: 34px; line-height: 1; }
+  .d { margin-top: 10px; font-size: 15px; color: var(--muted); }
 </style>
 </head>
 <body>
-  <div class="abs brand mono"><div class="cube"></div>NACE.AI</div>
-  <h1 class="abs">Nace Cookbook</h1>
-  <div class="abs tag">Small models for professional work.</div>
-  <div class="abs sub">Every Nace project in one place: decision models, document parsing, fast local inference,
-    and extensions for your agents, frameworks and SQL.</div>
-  <div class="abs chips">
-    <div class="chip"><b>Drex</b> decisions</div>
-    <div class="chip"><b>NDI</b> documents</div>
-    <div class="chip"><b>Kapitsa</b> inference</div>
-    <div class="chip"><b>Drexcules</b> harness</div>
+  <div class="lockup">
+    <div class="mark"></div>
+    <div class="word">Nace.AI</div>
+    <div class="rule"></div>
+    <div class="book">Cookbook</div>
   </div>
-  <div class="abs foot mono">nace.ai · console.nace.ai · discord.com/invite/nace-ai</div>
-  <div class="abs dino" id="dino"></div>
-  <div class="abs ground"></div>
-  <div class="abs who mono">Drex, head chef</div>
+  <h1>Small models for professional work.</h1>
+  <div class="sub">Every open project from Nace, in one place.</div>
+  <div class="cells">
+    <div class="cell"><div class="k">DECISIONS</div><div class="n">Drex</div><div class="d">Calibrated decision models</div></div>
+    <div class="cell"><div class="k">DOCUMENTS</div><div class="n">NDI</div><div class="d">Parse, split and extract any file</div></div>
+    <div class="cell"><div class="k">HARNESS</div><div class="n">Drexcules</div><div class="d">Drex owns the agent loop</div></div>
+    <div class="cell"><div class="k">INFERENCE</div><div class="n">Kapitsa</div><div class="d">Fast models on Apple Silicon</div></div>
+  </div>
 <script>
-if (new URLSearchParams(location.search).get("theme") === "light") document.body.classList.add("light");
-// Drex, in pixels: '#' body, 'e' eye, 'h' hat, 'o' the hat's outline. The hat sits on drexchute's closed head.
-const ROWS = [
-  "...............ooo.ooo..", "..............ohhhohhho.", ".............ohhhhhhhhho", ".............ohhhhhhhhho",
-  "..............oohhhhhoo.", "...............ohhhhho..", "...............ooooooo..",
-  "..............#########.", ".............##e########", ".............###########", ".............###########",
-  ".............######.....", ".............#########..", "#...........######......", "#..........########.....",
-  "##........##########....", "###......###########.#..", "####...##############...", ".##################.....",
-  "..################......", "...##############.......", "....############........", ".....#########..........",
-  "......###..###..........", "......##....##..........", "......##....##..........", "......###...###.........",
-];
-const CLASS = { "#": "b", e: "e", h: "h", o: "o" };
-const U = 10;
-let rects = "";
-ROWS.forEach((row, y) => [...row].forEach((c, x) => {
-  if (CLASS[c]) rects += `<rect class="${CLASS[c]}" x="${x}" y="${y}" width="1.02" height="1.02"/>`;
-}));
-document.getElementById("dino").innerHTML =
-  `<svg viewBox="0 0 24 ${ROWS.length}" width="${24 * U}" height="${ROWS.length * U}" shape-rendering="crispEdges">${rects}</svg>`;
+if (new URLSearchParams(location.search).get("theme") === "dark") document.body.classList.add("dark");
 </script>
 </body>
 </html>

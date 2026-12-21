@@ -2,7 +2,7 @@
 
     uv run --with playwright python assets/src/render_hero.py
 
-Uses Google Chrome ($CHROME, else macOS's path). Not a test.
+Uses Google Chrome ($CHROME, else macOS's path) and needs the network for the fonts. Not a test.
 """
 
 import os
@@ -16,9 +16,9 @@ CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacO
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROME)
     for theme in ("dark", "light"):
-        page = browser.new_page(viewport={"width": 1200, "height": 560}, device_scale_factor=2)
-        page.goto(f"{(HERE / 'hero.html').as_uri()}?theme={theme}")
-        page.wait_for_timeout(300)
+        page = browser.new_page(viewport={"width": 1200, "height": 600}, device_scale_factor=2)
+        page.goto(f"{(HERE / 'hero.html').as_uri()}?theme={theme}", wait_until="networkidle")
+        page.evaluate("document.fonts.ready")
         page.screenshot(path=HERE.parent / f"hero-{theme}.png")
         page.close()
     browser.close()
