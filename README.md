@@ -1,106 +1,128 @@
 <a href="https://nace.ai">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-    <img src="assets/hero-light.png" alt="Nace Cookbook, by Nace.AI: small models for professional work. Drex, the T-rex, in a chef's hat." width="100%">
+    <img src="assets/hero-light.png" alt="Nace.AI Cookbook. Small models for professional work. Every open project from Nace, in one place: Drex decision models, NDI document intelligence, the Drexcules harness and Kapitsa inference." width="100%">
   </picture>
 </a>
 
 <p align="center">
   <a href="https://console.nace.ai/dashboard"><img alt="Console" src="https://img.shields.io/badge/Console-console.nace.ai-111111"></a>
-  <a href="https://console.nace.ai/docs"><img alt="Docs" src="https://img.shields.io/badge/Docs-read-0c9c78"></a>
+  <a href="https://console.nace.ai/docs"><img alt="Docs" src="https://img.shields.io/badge/Docs-read-555555"></a>
   <a href="https://huggingface.co/nace-ai"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-nace--ai-yellow"></a>
   <a href="https://discord.com/invite/nace-ai"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
   <a href="https://x.com/NaceAI"><img alt="X" src="https://img.shields.io/badge/X-@NaceAI-000000?logo=x"></a>
   <a href="https://www.linkedin.com/company/nace-ai/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Nace.AI-0A66C2"></a>
 </p>
 
-# Nace Cookbook
-
-[Nace.AI](https://nace.ai) builds small models for professional work. This page is the map of everything we
-publish. Each project lives in its own repository; the cookbook links them, so you can find the one you need
-and start from there.
+**[Nace.AI](https://nace.ai) builds small models for professional work.** This is the map of everything we
+publish: open models, a harness, fast local inference, and extensions for coding agents, frameworks and data
+tools. Each project lives in its own repository, and this page links them all.
 
 - **Drex** is a decision model. You send a state and typed questions (yes/no, multiple choice or a rating scale)
-  and get a calibrated probability for every option back. Nothing is generated, so a decision takes well under a
-  second and costs a fraction of an LLM call. Drex Max v2 is one of the top decision models in the world
+  and get a calibrated probability for every option back. Nothing is generated, so a decision takes under a second
+  and costs a fraction of an LLM call. Drex Max v2 is one of the top decision models in the world
   ([Artificial Analysis](https://x.com/ArtificialAnlys/status/2132500597731676480)).
 - **NDI** (Nace Document Intelligence) parses, splits, classifies and extracts any file type, with a location on
   every value.
-- **Kapitsa** runs open models fast on Apple Silicon.
 - **Drexcules** is a coding harness where Drex, not the LLM, owns the loop.
+- **Kapitsa** runs open models fast on Apple Silicon.
 
 **Get a key.** Sign in at [console.nace.ai/dashboard](https://console.nace.ai/dashboard) and create one under
-**API Keys**. New accounts get $5 in signup credit. Setup guides for most integrations are in the
-[integration docs](https://console.nace.ai/docs/integrations).
+**API Keys**. New accounts get $5 in signup credit.
 
 ## Contents
 
-- [Harness](#harness)
-- [Fast inference](#fast-inference)
-- [Models](#models)
-- [Coding-agent extensions](#coding-agent-extensions)
-- [Pi extensions](#pi-extensions)
-- [Frameworks](#frameworks)
-- [Data and SQL](#data-and-sql)
-- [Documents](#documents)
-- [Community projects](#community-projects)
-- [Contributing](#contributing)
-- [Support](#support)
+**Products** · [Drex open models](#drex-open-models) · [Drexcules](#drexcules) · [Kapitsa](#kapitsa)
 
-## Harness
+**For agents** · [Drex Decide](#drex-decide) · [Agent extensions built on Drex](#agent-extensions-built-on-drex) ·
+[MCP, skills and SDKs](#mcp-skills-and-sdks)
+
+**For builders** · [Frameworks and app builders](#frameworks-and-app-builders) · [Data and SQL](#data-and-sql) ·
+[Documents](#documents)
+
+**Community** · [Community projects](#community-projects) · [Contributing](#contributing) · [Support](#support)
+
+---
+
+# Products
+
+## Drex open models
+
+| Project | What it does |
+|---|---|
+| [drex-decision-models](https://github.com/nace-ai/drex-decision-models) | The open Drex models: model pages, weights on [Hugging Face](https://huggingface.co/nace-ai), and the runtime that serves `POST /v1/systemone` locally. |
+| [llama.cpp](https://github.com/nace-ai/llama.cpp) | Our llama.cpp fork that runs the Drex models as GGUF. Each model has its own branch; see drex-decision-models. |
+| [ollama](https://github.com/nace-ai/ollama) | Our Ollama fork with `POST /v1/systemone` for the Drex models. |
+
+## Drexcules
 
 | Project | What it does |
 |---|---|
 | [Drexcules](https://github.com/nace-ai/Drexcules) | The decision-native coding harness. Drex finds and opens files, chooses checks, watches commands and decides when to stop; your LLM writes on demand. Full duplex: talk to it while it works. |
 
-## Fast inference
+## Kapitsa
 
 | Project | What it does |
 |---|---|
-| [Kapitsa](https://github.com/nace-ai/kapitsa) | Fast Apple Silicon inference engine for Qwen and Nemotron, with OpenAI- and Anthropic-compatible APIs. Also runs Drex v2.0 and Drex Max. |
+| [Kapitsa](https://github.com/nace-ai/kapitsa) | Fast Apple Silicon inference engine for Qwen and Nemotron, with OpenAI- and Anthropic-compatible APIs. Also runs Drex v2.0 and Drex Max. Install with `brew install nace-ai/tap/kapitsa`. |
 
-## Models
+---
 
-| Project | What it does |
-|---|---|
-| [drex-decision-models](https://github.com/nace-ai/drex-decision-models) | The open Drex models: model pages, weights on [Hugging Face](https://huggingface.co/nace-ai), and the runtime that serves `POST /v1/systemone` locally. |
-| [llama.cpp](https://github.com/nace-ai/llama.cpp) | Our llama.cpp fork that runs the Drex models as GGUF. Each model has its branch; see drex-decision-models. |
-| [ollama](https://github.com/nace-ai/ollama) | Our Ollama fork with `POST /v1/systemone` for the Drex models. |
+# For agents
 
-## Coding-agent extensions
+## Drex Decide
 
-Drex inside the coding agent you already use: block dangerous commands, check the task is done, find the code
-to read first.
+`drex_decide` is a tool your coding agent calls in the middle of a task when it needs a judgment: is this risky,
+which team owns it, how severe is it. Drex answers with a calibrated probability for every option, in under a
+second. [drex-agent-tools](https://github.com/nace-ai/drex-agent-tools) has the shared spec and examples.
 
-| Project | Agent | What it does |
+| Agent | Install | Code | Docs |
+|---|---|---|---|
+| [pi](https://github.com/earendil-works/pi) | `pi install npm:@nace-ai/drex-pi` | [drex-pi](https://github.com/nace-ai/drex-pi) | [Docs](https://console.nace.ai/docs/integrations/pi) |
+| [OpenCode](https://opencode.ai) | `"plugin": ["@nace-ai/drex-opencode"]` in `opencode.json` | [drex-opencode](https://github.com/nace-ai/drex-opencode) | [Docs](https://console.nace.ai/docs/integrations/opencode) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `uvx drex-hermes install` | [drex-hermes](https://github.com/nace-ai/drex-hermes) | [Docs](https://console.nace.ai/docs/integrations/hermes) |
+| [goose](https://github.com/aaif-goose/goose) | add the extension `npx -y @nace-ai/drex-goose` | [drex-goose](https://github.com/nace-ai/drex-goose) | [Docs](https://console.nace.ai/docs/integrations/goose) |
+| [FreeHand](https://github.com/microsoft/FreeHand) | `uvx drex-freehand install` | [drex-freehand](https://github.com/nace-ai/drex-freehand) | [Docs](https://console.nace.ai/docs/integrations/freehand) |
+| [Factory Droid](https://factory.ai) | `droid plugin marketplace add nace-ai/drex-droid`, then `droid plugin install drex@drex-droid` | [drex-droid](https://github.com/nace-ai/drex-droid) | [Docs](https://console.nace.ai/docs/integrations/droid) |
+| [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli) | `agy plugin install https://github.com/nace-ai/drex-antigravity` | [drex-antigravity](https://github.com/nace-ai/drex-antigravity) | [Docs](https://console.nace.ai/docs/integrations/antigravity) |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `gemini extensions install https://github.com/nace-ai/drex-gemini-cli` | [drex-gemini-cli](https://github.com/nace-ai/drex-gemini-cli) | [Docs](https://console.nace.ai/docs/integrations/gemini-cli) |
+| [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) | `uvx drex-prime-agent install` | [drex-agent-tools](https://github.com/nace-ai/drex-agent-tools/tree/main/prime-agent) | [Docs](https://console.nace.ai/docs/integrations/prime-agent) |
+| [Oh My Pi](https://github.com/can1357/oh-my-pi) | built in: set its `judge` model role to Drex | upstream | [Docs](https://console.nace.ai/docs/integrations/oh-my-pi) |
+
+In Claude Code, Codex and Cursor, Drex decisions come through the [Nace MCP server](#mcp-skills-and-sdks).
+
+## Agent extensions built on Drex
+
+Each one does one job in your agent, with Drex making the calls: search, memory, compaction, guardrails.
+
+| Extension | Job | What it does | Works with |
+|---|---|---|---|
+| [drexhunt](https://github.com/nace-ai/drexhunt) | Code search | Ask where something happens, in words, and get the few places to read. The words need not appear in the code. [Docs](https://console.nace.ai/docs/integrations/drexhunt) | pi, OpenCode, Claude Code, Codex, Hermes Agent and 8 more |
+| [drexgrep](https://github.com/nace-ai/drexgrep) | Code search | Ask a question about a repo and get the files and lines to read first. Local grep finds the candidates; Drex decides what matters. | Any agent that runs shell commands |
+| [decisions-mcp](https://github.com/nace-ai/decisions-mcp) | Code search | Scan large codebases with Drex: find bugs from symptoms, classify and filter files. | Any MCP client |
+| [drexpactor](https://github.com/nace-ai/drexpactor) | Compaction | The session is cut, not summarised, and what was cut comes back when the agent asks for it. [Docs](https://console.nace.ai/docs/integrations/drexpactor) | pi, OpenCode, Hermes Agent, mini-swe-agent, OpenHands SDK |
+| [rings-a-bell](https://github.com/nace-ai/rings-a-bell) | Memory | Remembers where, not what: Drex finds the past sessions that matter, and your agent reads them. | pi |
+| [drex-agent-skills](https://github.com/nace-ai/drex-agent-skills) | Guardrails | A command gate that blocks dangerous shell and tool calls, a done-gate that checks the task is finished before the agent stops, and a [skill scan](https://console.nace.ai/docs/integrations/skill-scan) for skills and MCP servers before you install them. Plus skills that move a repo's decisions to Drex. [Docs](https://console.nace.ai/docs/integrations/drex-skills) | Claude Code, Codex, Cursor, OpenCode, Hermes Agent and 7 more |
+| [Do-Not-Ask-Me](https://github.com/nace-ai/Do-Not-Ask-Me) | Autonomy | Drex, the bouncer: each time the agent stops to ask you something, Drex decides whether you really have to answer. If not, the agent goes back to work. | pi |
+
+## MCP, skills and SDKs
+
+The way into all of Nace, decisions and documents, from any agent or codebase.
+
+| Tool | Install | Docs |
 |---|---|---|
-| [drex-agent-skills](https://github.com/nace-ai/drex-agent-skills) | Claude Code, Codex | Blocks dangerous Bash and tool calls with a PreToolUse hook and checks the task is done before the agent stops. [Docs](https://console.nace.ai/docs/integrations/drex-skills) |
-| [ndi-agent-skill](https://github.com/nace-ai/ndi-agent-skill) | Claude Code, Codex | NDI documents and Drex decisions through one Console key. |
-| [nace-mcp-npm](https://github.com/nace-ai/nace-mcp-npm) | Claude Code, Cursor, Codex | The Nace MCP server: parse documents, extract fields with citations, and ask Drex. |
-| [decisions-mcp](https://github.com/nace-ai/decisions-mcp) | Any MCP client | Scan large codebases with Drex: find bugs from symptoms, classify and filter files. |
-| [drexgrep](https://github.com/nace-ai/drexgrep) | Any agent that runs shell commands | Ask a question about a repo and get the files and lines your agent should read first. |
-| [drex-opencode](https://github.com/nace-ai/drex-opencode) | OpenCode | `drex_decide`: ask Drex typed questions and get probabilities back. [Docs](https://console.nace.ai/docs/integrations/opencode) |
-| [drex-hermes](https://github.com/nace-ai/drex-hermes) | Hermes Agent | `drex_decide` as a Hermes plugin. [Docs](https://console.nace.ai/docs/integrations/hermes) |
-| [drex-goose](https://github.com/nace-ai/drex-goose) | goose | `drex_decide` as a goose extension. [Docs](https://console.nace.ai/docs/integrations/goose) |
-| [drex-freehand](https://github.com/nace-ai/drex-freehand) | FreeHand | `drex_decide` as a FreeHand skill. [Docs](https://console.nace.ai/docs/integrations/freehand) |
-| [drex-droid](https://github.com/nace-ai/drex-droid) | Factory Droid | `drex_decide` as a Droid plugin. [Docs](https://console.nace.ai/docs/integrations/droid) |
-| [drex-antigravity](https://github.com/nace-ai/drex-antigravity) | Antigravity CLI | `drex_decide` as an Antigravity plugin. [Docs](https://console.nace.ai/docs/integrations/antigravity) |
-| [drex-gemini-cli](https://github.com/nace-ai/drex-gemini-cli) | Gemini CLI | `drex_decide` as a Gemini CLI extension. [Docs](https://console.nace.ai/docs/integrations/gemini-cli) |
-| [drex-agent-tools](https://github.com/nace-ai/drex-agent-tools) | Prime Agent | `drex_decide` for Prime Agent. [Docs](https://console.nace.ai/docs/integrations/prime-agent) |
+| Nace MCP server ([nace-mcp-npm](https://github.com/nace-ai/nace-mcp-npm)): parse documents, extract fields with citations, ask Drex | `claude mcp add nace -- npx -y @nace-ai/mcp` | [Docs](https://console.nace.ai/docs/developer-tools/mcp) |
+| Hosted MCP: the same tools, nothing to install | `https://console.nace.ai/mcp` | [Docs](https://console.nace.ai/docs/developer-tools/hosted-mcp) |
+| NDI agent skill ([ndi-agent-skill](https://github.com/nace-ai/ndi-agent-skill)): connect Claude Code and Codex to NDI and Drex with one key | `npx skills add nace-ai/ndi-agent-skill --skill ndi-console -a codex -a claude-code` | [Docs](https://console.nace.ai/docs/developer-tools/agent-skill) |
+| Python SDK ([nace-sdk](https://pypi.org/project/nace-sdk/)) | `pip install nace-sdk` | [Docs](https://console.nace.ai/docs/developer-tools/python) |
+| TypeScript SDK ([nace-sdk](https://www.npmjs.com/package/nace-sdk)) | `npm install nace-sdk` | [Docs](https://console.nace.ai/docs/developer-tools/typescript) |
+| CLI ([nace-cli](https://pypi.org/project/nace-cli/)) | `uv tool install nace-cli` | [Docs](https://console.nace.ai/docs/developer-tools/cli) |
 
-## Pi extensions
+---
 
-For the [pi](https://github.com/earendil-works/pi) coding agent. Install any of them with `pi install`.
+# For builders
 
-| Project | What it does |
-|---|---|
-| [drex-pi](https://github.com/nace-ai/drex-pi) | `drex_decide` for pi: ask Drex typed questions and get probabilities back. [Docs](https://console.nace.ai/docs/integrations/pi) |
-| [drexhunt](https://github.com/nace-ai/drexhunt) | Code search by a decision model: ask where something happens, in words, and get the places to read. [Docs](https://console.nace.ai/docs/integrations/drexhunt) |
-| [drexpactor](https://github.com/nace-ai/drexpactor) | Compaction decided by Drex: the session is cut, not summarised, and what was cut comes back when asked for. Also for OpenCode, Hermes Agent, mini-swe-agent and the OpenHands SDK. [Docs](https://console.nace.ai/docs/integrations/drexpactor) |
-| [rings-a-bell](https://github.com/nace-ai/rings-a-bell) | Memory that remembers where, not what: Drex finds the past sessions that matter, and your agent reads them. |
-| [Do-Not-Ask-Me](https://github.com/nace-ai/Do-Not-Ask-Me) | Drex, the bouncer: each time the agent stops to ask you something, Drex decides whether you really have to answer. If not, the agent goes back to work. |
-
-## Frameworks
+## Frameworks and app builders
 
 | Project | Framework | What it does |
 |---|---|---|
@@ -137,6 +159,10 @@ through NDI.
 |---|---|
 | [open-webui-nace](https://github.com/nace-ai/open-webui-nace) | Document extraction engine for Open WebUI: scanned PDFs, Office files and spreadsheets to Markdown with OCR, tables and page citations. [Docs](https://console.nace.ai/docs/integrations/open-webui) |
 | [paperless-ngx-nace](https://github.com/nace-ai/paperless-ngx-nace) | Parser for Paperless-ngx: OCR for scanned PDFs, and Word, Excel, PowerPoint, HTML and email as searchable text. [Docs](https://console.nace.ai/docs/integrations/paperless-ngx) |
+
+---
+
+# Community
 
 ## Community projects
 
