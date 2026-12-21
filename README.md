@@ -1,7 +1,7 @@
 <a href="https://nace.ai">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-    <img src="assets/hero-light.png" alt="Nace.AI Cookbook. Small models for professional work. Every open project from Nace, in one place: Drex decision models, NDI document intelligence, the Drexcules harness and Kapitsa inference." width="100%">
+    <img src="assets/hero-light.png" alt="Nace.AI Cookbook. Small models for professional work. Every open project from Nace, in one place: Drex decision models, NDI document intelligence, Kapitsa inference and the Drexcules harness." width="100%">
   </picture>
 </a>
 
@@ -15,7 +15,7 @@
 </p>
 
 **[Nace.AI](https://nace.ai) builds small models for professional work.** This is the map of everything we
-publish: open models, a harness, fast local inference, and extensions for coding agents, frameworks and data
+publish: open models, fast local inference, a harness, and extensions for coding agents, frameworks and data
 tools. Each project lives in its own repository, and this page links them all.
 
 - **Drex** is a decision model. You send a state and typed questions (yes/no, multiple choice or a rating scale)
@@ -24,27 +24,26 @@ tools. Each project lives in its own repository, and this page links them all.
   ([Artificial Analysis](https://x.com/ArtificialAnlys/status/2132500597731676480)).
 - **NDI** (Nace Document Intelligence) parses, splits, classifies and extracts any file type, with a location on
   every value.
-- **Drexcules** is a coding harness where Drex, not the LLM, owns the loop.
 - **Kapitsa** runs open models fast on Apple Silicon.
+- **Drexcules** is a coding harness where Drex, not the LLM, owns the loop.
 
 **Get a key.** Sign in at [console.nace.ai/dashboard](https://console.nace.ai/dashboard) and create one under
 **API Keys**. New accounts get $5 in signup credit.
 
 ## Contents
 
-**Products** · [Drex open models](#drex-open-models) · [Drexcules](#drexcules) · [Kapitsa](#kapitsa)
-
-**For agents** · [Drex Decide](#drex-decide) · [Agent extensions built on Drex](#agent-extensions-built-on-drex) ·
-[MCP, skills and SDKs](#mcp-skills-and-sdks)
-
-**For builders** · [Frameworks and app builders](#frameworks-and-app-builders) · [Data and SQL](#data-and-sql) ·
-[Documents](#documents)
-
-**Community** · [Community projects](#community-projects) · [Contributing](#contributing) · [Support](#support)
-
----
-
-# Products
+- [Drex open models](#drex-open-models)
+- [Fast model inference](#fast-model-inference)
+- [Harness](#harness)
+- [Drex Decide](#drex-decide)
+- [Agent extensions built on Drex](#agent-extensions-built-on-drex)
+- [MCP, skills and SDKs](#mcp-skills-and-sdks)
+- [Frameworks and app builders](#frameworks-and-app-builders)
+- [Data and SQL](#data-and-sql)
+- [Documents](#documents)
+- [Community projects](#community-projects)
+- [Contributing](#contributing)
+- [Support](#support)
 
 ## Drex open models
 
@@ -54,21 +53,17 @@ tools. Each project lives in its own repository, and this page links them all.
 | [llama.cpp](https://github.com/nace-ai/llama.cpp) | Our llama.cpp fork that runs the Drex models as GGUF. Each model has its own branch; see drex-decision-models. |
 | [ollama](https://github.com/nace-ai/ollama) | Our Ollama fork with `POST /v1/systemone` for the Drex models. |
 
-## Drexcules
-
-| Project | What it does |
-|---|---|
-| [Drexcules](https://github.com/nace-ai/Drexcules) | The decision-native coding harness. Drex finds and opens files, chooses checks, watches commands and decides when to stop; your LLM writes on demand. Full duplex: talk to it while it works. |
-
-## Kapitsa
+## Fast model inference
 
 | Project | What it does |
 |---|---|
 | [Kapitsa](https://github.com/nace-ai/kapitsa) | Fast Apple Silicon inference engine for Qwen and Nemotron, with OpenAI- and Anthropic-compatible APIs. Also runs Drex v2.0 and Drex Max. Install with `brew install nace-ai/tap/kapitsa`. |
 
----
+## Harness
 
-# For agents
+| Project | What it does |
+|---|---|
+| [Drexcules](https://github.com/nace-ai/Drexcules) | The decision-native coding harness. Drex finds and opens files, chooses checks, watches commands and decides when to stop; your LLM writes on demand. Full duplex: talk to it while it works. |
 
 ## Drex Decide
 
@@ -118,10 +113,6 @@ The way into all of Nace, decisions and documents, from any agent or codebase.
 | TypeScript SDK ([nace-sdk](https://www.npmjs.com/package/nace-sdk)) | `npm install nace-sdk` | [Docs](https://console.nace.ai/docs/developer-tools/typescript) |
 | CLI ([nace-cli](https://pypi.org/project/nace-cli/)) | `uv tool install nace-cli` | [Docs](https://console.nace.ai/docs/developer-tools/cli) |
 
----
-
-# For builders
-
 ## Frameworks and app builders
 
 | Project | Framework | What it does |
@@ -159,10 +150,6 @@ through NDI.
 |---|---|
 | [open-webui-nace](https://github.com/nace-ai/open-webui-nace) | Document extraction engine for Open WebUI: scanned PDFs, Office files and spreadsheets to Markdown with OCR, tables and page citations. [Docs](https://console.nace.ai/docs/integrations/open-webui) |
 | [paperless-ngx-nace](https://github.com/nace-ai/paperless-ngx-nace) | Parser for Paperless-ngx: OCR for scanned PDFs, and Word, Excel, PowerPoint, HTML and email as searchable text. [Docs](https://console.nace.ai/docs/integrations/paperless-ngx) |
-
----
-
-# Community
 
 ## Community projects
 
