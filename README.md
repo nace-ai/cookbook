@@ -16,7 +16,8 @@
 
 **[Nace.AI](https://nace.ai) builds small models for professional work.** This is the map of everything we
 publish: open models, fast local inference, a harness, and extensions for coding agents, frameworks and data
-tools. Each project lives in its own repository, and this page links them all.
+tools. Browse by task below or see [all public Nace repositories](https://github.com/orgs/nace-ai/repositories?type=public),
+including forks and archived projects.
 
 - **Drex** is a decision model. You send a state and typed questions (yes/no, multiple choice or a rating scale)
   and get a calibrated probability for every option back. Nothing is generated, so a decision takes under a second
@@ -41,6 +42,7 @@ tools. Each project lives in its own repository, and this page links them all.
 - [Frameworks and app builders](#frameworks-and-app-builders)
 - [Data and SQL](#data-and-sql)
 - [Documents](#documents)
+- [Apps and utilities](#apps-and-utilities)
 - [Community projects](#community-projects)
 - [Contributing](#contributing)
 - [Support](#support)
@@ -68,6 +70,7 @@ tools. Each project lives in its own repository, and this page links them all.
 | Project | What it does |
 |---|---|
 | [Drexcules](https://github.com/nace-ai/Drexcules) | The decision-native coding harness. Drex finds and opens files, chooses checks, watches commands and decides when to stop; your LLM writes on demand. Full duplex: talk to it while it works. |
+| [Drex Browser Use](https://github.com/nace-ai/drex-browser-harness-pub) | Give Drex Max a task in plain language. It clicks, types and reads pages in Chromium. Use it through MCP, the CLI or the Chrome side panel. |
 
 ## Drex Decide
 
@@ -160,6 +163,15 @@ through NDI.
 |---|---|
 | [open-webui-nace](https://github.com/nace-ai/open-webui-nace) | Document extraction engine for Open WebUI: scanned PDFs, Office files and spreadsheets to Markdown with OCR, tables and page citations. [Docs](https://console.nace.ai/docs/integrations/open-webui) |
 | [paperless-ngx-nace](https://github.com/nace-ai/paperless-ngx-nace) | Parser for Paperless-ngx: OCR for scanned PDFs, and Word, Excel, PowerPoint, HTML and email as searchable text. [Docs](https://console.nace.ai/docs/integrations/paperless-ngx) |
+
+## Apps and utilities
+
+| Project | What you’ll find |
+|---|---|
+| [Drexflex](https://github.com/nace-ai/drexflex-releases/releases) | Releases of the Drexflex Mac app. |
+| [Intern](https://github.com/nace-ai/intern-releases/releases) | Downloads for the Intern desktop app on Apple Silicon. |
+| [Homebrew tap](https://github.com/nace-ai/homebrew-tap) | Homebrew formulae for Kapitsa and Helium. |
+| [X Campaign Analyzer](https://github.com/nace-ai/x-campaign-analyzer) | Compare creator campaigns by engagement, cost per registration and API activation. |
 
 ## Community projects
 
