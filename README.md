@@ -55,11 +55,15 @@ tools. Each project lives in its own repository, and this page links them all.
 
 ## Fast model inference
 
+<p><a href="https://github.com/nace-ai/kapitsa"><img src="assets/showcase/kapitsa.svg" width="100%" alt="How Kapitsa works: KFlash checks a best-first tree of draft tokens in one pass, against DFlash2's single chain, with hand-written Metal code, the Neural Engine reading long prompts beside the GPU, and conversations kept warm."></a></p>
+
 | Project | What it does |
 |---|---|
 | [Kapitsa](https://github.com/nace-ai/kapitsa) | Fast Apple Silicon inference engine for Qwen and Nemotron, with OpenAI- and Anthropic-compatible APIs. Also runs Drex v2.0 and Drex Max. Install with `brew install nace-ai/tap/kapitsa`. |
 
 ## Harness
+
+<p><a href="https://github.com/nace-ai/Drexcules"><img src="assets/showcase/drexcules.gif" width="100%" alt="A Drexcules session: you talk while it works, Drex owns the loop with 14 decisions, the LLM writes on demand with 3 calls, and the shell runs alongside."></a></p>
 
 | Project | What it does |
 |---|---|
@@ -89,6 +93,12 @@ In Claude Code, Codex and Cursor, Drex decisions come through the [Nace MCP serv
 ## Agent extensions built on Drex
 
 Each one does one job in your agent, with Drex making the calls: search, memory, compaction, guardrails.
+
+<p><a href="https://github.com/nace-ai/drexhunt"><img src="assets/showcase/drexhunt.gif" width="100%" alt="drexhunt searching psf/requests: Drex walks the repository's tree and narrows 111 files to the 4 places your agent should read."></a></p>
+
+<p><a href="https://github.com/nace-ai/drexpactor"><img src="assets/showcase/drexpactor.gif" width="100%" alt="Drexpactor compacting a session: Drex cuts the context instead of summarising it, and recall brings back what was cut, word for word."></a></p>
+
+<p><a href="https://github.com/nace-ai/rings-a-bell"><img src="assets/showcase/rings-a-bell.gif" width="100%" alt="Rings a Bell: a request comes in, Drex rings a bell on the past sessions that matter, and the agent reads them itself."></a></p>
 
 | Extension | Job | What it does | Works with |
 |---|---|---|---|
