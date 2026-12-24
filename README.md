@@ -21,8 +21,8 @@ including forks and archived projects.
 
 - **Drex** is a decision model. You send a state and typed questions (yes/no, multiple choice or a rating scale)
   and get a calibrated probability for every option back. Nothing is generated, so a decision takes under a second
-  and costs a fraction of an LLM call. Drex Max v2 is one of the top decision models in the world
-  ([Artificial Analysis](https://x.com/ArtificialAnlys/status/2132500597731676480)).
+  and costs a fraction of an LLM call. **Drex Max v2.5 is the #1 decision model on the
+  [Artificial Analysis Decision Index](https://x.com/ArtificialAnlys/status/2136122299883389378).**
 - **NDI** (Nace Document Intelligence) parses, splits, classifies and extracts any file type, with a location on
   every value.
 - **Kapitsa** runs open models fast on Apple Silicon.
